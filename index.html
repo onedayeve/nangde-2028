@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#aa211b"><title>馕得 · 山野新焰，难得相见</title>
+<style>
+@font-face{font-family:hand;src:url(hand.woff)}
+*{box-sizing:border-box}body{margin:0;background:#aa211b;color:#ffe4b1;font:18px hand,serif}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0;touch-action:manipulation}button:focus-visible{outline:3px solid #ffd889;outline-offset:3px}img{display:block;width:100%}
+#front{height:100svh;display:grid;place-items:center;text-align:center;overflow:hidden}
+#open{position:relative;display:block;width:min(68vw,350px,68svh);aspect-ratio:1.55;background:#c88750;border-radius:5px;box-shadow:0 22px 32px -12px #52090599,0 4px 6px #63110b66;perspective:950px;transition:transform .45s}
+#open:hover{transform:translateY(-5px)}
+#open span{position:absolute;inset:0;border-radius:5px}
+.sides{z-index:1;background:linear-gradient(95deg,#ffe1ab,#e2ab71);clip-path:polygon(0 0,50% 59%,100% 0,100% 100%,0 100%)}
+.pocket{z-index:2;background:linear-gradient(#ffebc5,#f1c489);clip-path:polygon(0 99%,50% 38%,100% 99%,100% 100%,0 100%)}
+.pocket:after{content:'';position:absolute;inset:0;background:url(grain.png)}
+.flap{z-index:3;transform-origin:top;transition:transform .6s;filter:drop-shadow(0 2px 2px #75341555)}
+.flap:before{content:'';position:absolute;inset:0;clip-path:polygon(0 0,100% 0,53% 58%,50% 59%,47% 58%);background:url(grain.png),linear-gradient(#ffeac0,#f6cf92)}
+#open .stamp{z-index:4;inset:54% auto auto 50%;width:21%;transform:translate(-50%,-50%) rotate(-7deg);aspect-ratio:1;border-radius:48% 52% 47% 53%;background:radial-gradient(#9d1f11,#bc3320 59%,#811205 61%,#ce4c2c 67%,#a32416);box-shadow:0 3px 5px #67230988;display:grid;place-items:center;transition:.25s}
+.stamp img{width:72%}
+#open .letter{inset:25% 16% 5%;background:url(0.webp) top/cover;transition:transform .55s .5s}
+#front{display:flex;flex-direction:column;justify-content:center;gap:clamp(24px,6svh,58px);padding-bottom:7svh}
+header img{width:clamp(54px,10svh,96px);margin:auto auto 3svh}
+h1{font:normal clamp(21px,6vw,31px)/1.45 hand,serif;letter-spacing:.065em;margin:0}
+#open{width:min(68vw,350px,52svh);flex:none}
+#open:after{margin-top:-1svh}
+#shop{width:min(96vw,1100px);height:calc(95dvh - 84px);border:0;display:block;background:#faf2dc}
+@font-face{font-family:huai;src:url(shop/type.woff)} #shop{overflow:auto;overscroll-behavior:contain;border-radius:10px}
+@media(max-height:480px){#front{gap:16px;padding-bottom:13svh}header img{width:43px;margin-bottom:6px}h1{font-size:18px}#open:after{margin-top:-24px}}
+#open:after{content:'轻触拆信';position:absolute;top:calc(100% + 42px);width:100%;left:0;letter-spacing:.2em;font-size:17px}
+.opening .flap{transform:rotateX(180deg);backface-visibility:hidden}
+.opening .letter{transform:translateY(-105%)}#open.opening .stamp{opacity:0}
+#front:has(.opening){opacity:0;transition:opacity .38s .87s}
+[hidden]{display:none!important}
+main{margin:auto;max-width: min(100%,66.6667svh);background:#271f18;animation:reveal .65s ease-out;box-shadow:0 0 70px #57090066}
+@keyframes reveal{from{opacity:.25;transform:translateY(6vh)}}
+#jump,footer button{padding:21px 0;width:100%;letter-spacing:.12em;font-size:17px;background:#851b16}
+figure{position:relative;margin:0}
+figure button{position:absolute;width:9.64%;height:7.94%;border-radius:6px}
+figure button:after{content:'';position:absolute;inset:10% 4% 5%;border:1px solid #ffe4a98a;border-radius:6px;animation:breathe 2s ease-in-out infinite alternate}
+@keyframes breathe{from{opacity:.25}to{opacity:1;box-shadow:0 0 12px #ffd16444 inset}}
+figure button:hover,figure button:focus-visible{background:#ffca6b40}
+footer{text-align:center;padding:0 0 24px}footer p{margin:0;padding:10px 0 20px;font-size:16px;letter-spacing:.07em}
+footer button{background:none;width:auto;padding:12px 18px;font-size:15px;border-top:1px solid #ffe2a854}
+body:has(dialog[open]){overflow:hidden}
+dialog{background:none;color:inherit;padding:0;border:none;max-width:96vw;max-height:98dvh;text-align:center;overflow:auto}
+dialog::backdrop{background:#170905eb;backdrop-filter:blur(6px)}
+dialog[open]{animation:reveal .3s}
+#poster{width:auto;max-width:94vw;max-height:calc(95dvh - 75px);margin:auto}
+#back{margin:10px auto 0;min-height:46px;padding:8px 24px;border-radius:40px;border:1px solid #ffe4b18c}
+article{width:min(88vw,420px);padding:50px 14px;background:#a32219 url(grain.png);border:1px solid;outline:1px solid #efc17e;outline-offset:-10px}
+article img{width:70px;margin:0 auto 28px}article h2{font-size:32px;font-weight:400}article p{line-height:2}
+@media(prefers-reduced-motion:reduce){*,:after{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<div id="front"><header><img src="brand.png" alt="馕得 NANGDE"><h1>馕得为你寄来一封新年信</h1></header><button id="open" aria-label="拆开馕得的新年信"><span class="letter"></span><span class="sides"></span><span class="pocket"></span><span class="flap"></span><span class="stamp"><img src="seal.png" alt=""></span></button></div>
+<main hidden><img src="0.webp" width="864" style="aspect-ratio:2/3" alt="山野新焰，难得相见" id="kv" tabindex="-1"><button id="jump">下滑看一月活动日历　↓</button>
+<figure><img src="1.webp" style="aspect-ratio:4/5" alt="2028 年 1 月馕得春节活动日历"></figure>
+<footer><p>轻点日历里的金色汉字，查看活动</p><button id="again">回到信封</button></footer></main>
+<dialog aria-label="活动海报"><img id="poster" alt=""><article hidden><img src="seal.png" alt=""><time></time><h2></h2><p></p></article><div id="shop" hidden></div><button id="back">← 返回日历</button></dialog>
+<template id="goods"><style>
+*{box-sizing:border-box}:host{text-align:left;margin:0;color:#452e20;background:#faf2dc url(shop/grain.png);font:16px/1.7 huai,system-ui,sans-serif}main{display:grid;grid-template-columns:38% 56%;gap:6%;align-items:center;width:min(1150px,92vw,113vh);margin:auto;min-height:calc(95dvh - 84px);padding:3vh 0}header{display:flex;align-items:center;gap:14px;color:#7e3826;font:bold 14px huai;letter-spacing:3px}header img{width:64px}h1,h2,h3,button{font-family:huai,serif;font-weight:400}h1{font-size:clamp(44px,5.7vw,82px);line-height:1;margin:38px 0 15px;white-space:nowrap;color:#983a25}p{margin:0 0 22px}section>p{font-size:15px;color:#6e5842}button{cursor:pointer;border:0;background:none;color:inherit;padding:0}nav{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}nav button{display:flex;align-items:center;gap:10px;font-size:23px;border-bottom:1px solid #b898705e;text-align:left;height:60px}nav button:hover,nav button.active{color:#a63519}small{font:italic 15px Georgia;color:#995138}nav button.seen small{color:#486444}nav button.seen small:before{content:'✓'}footer{font-size:13px;margin-top:26px;display:flex;align-items:center;gap:14px;color:#646343}progress{width:96px;height:6px;accent-color:#67714a}figure{margin:0;position:relative;box-shadow:0 10px 30px #4d301b26}figure img{width:100%;display:block}figure button{position:absolute;transform:translate(-50%,-50%);border-radius:48%;touch-action:manipulation}i{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:19px;height:19px;border-radius:50%;background:#fff7d9;border:5px solid #9c351e;box-shadow:0 0 0 2px #fff7d9,0 0 0 7px #fff7d94d,0 2px 8px #30190e90;transition:.2s}button:hover i,button.active i{transform:translate(-50%,-50%) scale(1.35)}.seen i{border-color:#465834}dialog{background:#fff8e8 url(shop/grain.png);width:min(415px,90vw);max-height:92svh;padding:0;border:0;color:inherit;border-radius:12px;box-shadow:0 10px 45px #29170850}dialog::backdrop{background:#29180999;backdrop-filter:blur(3px)}#photo{height:clamp(120px,24vh,220px);background:url(shop/table.webp) no-repeat;background-size:cover}#close{position:absolute;right:14px;top:14px;background:#fff8e8;border-radius:50%;width:40px;height:40px;font:26px sans-serif}article{padding:20px 26px}h2{color:#9b381e;font-size:38px;margin:0;line-height:1.25}h3{margin:10px 0 2px;color:#596238;font-size:21px}article p{font-size:15px;margin:4px 0}article div{display:flex;align-items:center;justify-content:space-between;margin-top:16px;border-top:1px solid #c8b394;padding-top:12px}article button{font-size:20px;min-height:42px}aside{font-size:12px;color:#796553;margin-top:10px}
+@media(max-width:850px){main{display:flex;flex-direction:column;width:min(100%,550px);padding:0 0 20px}section{display:contents}header{margin-top:14px;font-size:12px}header img{width:43px}h1{margin:12px 0 8px;font-size:44px}section>p{font-size:13px;margin-bottom:14px}figure{order:1;width:100%}footer{order:2;margin:20px 0 4px}nav{order:3;width:90%}nav button{height:50px;font-size:20px}i{width:15px;height:15px;border-width:4px}}
+</style>
+<main><section><header><img src="shop/logo.png" alt="馕得">馕得 · 山野新焰，难得相见</header><h1>山野年货铺</h1><p>点一点桌上的年货，看看它的营养特点和吃法。</p><nav aria-label="年货清单"></nav><footer><span id="count"></span><progress max="10" value="0"></progress></footer></section>
+<figure><img src="shop/table.webp" style="height:auto;aspect-ratio:1122/1402" alt="铺着花布的年货桌，摆着新疆馕、果干、坚果和茶点"></figure></main>
+<dialog aria-labelledby="name"><div id="photo"></div><button id="close" aria-label="关闭">×</button><article><h2 id="name"></h2><p id="intro"></p><h3>食物小知识</h3><p id="note"></p><h3>馕得吃法</h3><p id="eat"></p><aside>仅介绍日常饮食，不作治疗建议。</aside><div><button id="prev">← 上一样</button><small id="num"></small><button id="next">下一样 →</button></div></article></dialog>
+</template>
+<script>
+const $=s=>document.querySelector(s),front=$('#front'),main=$('main'),cal=$('figure'),d=$('dialog'),openBtn=$('#open'),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+history.scrollRestoration='manual';
+openBtn.onclick=()=>{if(openBtn.classList.contains('opening'))return;openBtn.classList.add('opening');setTimeout(()=>{front.hidden=true;main.hidden=false;scrollTo(0,0);$('#kv').focus({preventScroll:true});openBtn.classList.remove('opening')},reduce?0:1220)};
+$('#jump').onclick=()=>cal.scrollIntoView({behavior:reduce?'instant':'smooth',block:'start'});
+$('#again').onclick=()=>{main.hidden=true;front.hidden=false;scrollTo(0,0);openBtn.focus({preventScroll:true})};
+const events=[[8,2,'织 · 艾德莱斯针织'],[9,3,'剪 · 非遗剪纸'],[15,4,'染 · 扎染'],[16,2,'织 · 艾德莱斯针织'],[22,5,'集 · 山野年货铺'],[23,6,'馕 · 和馕有关的一切'],[26,0,'新年好','新焰升起，热馕出炉。<br>愿你和想见的人，再见一面。'],[28,7,'骑 · 家庭骑行'],[29,8,'走 · 新年第一爬'],[30,0,'一起去跑步','新年第一跑，约上老朋友。<br>沿着山野的小路，慢慢跑。']];
+let last;
+const posters={8:'2.webp',9:'3.webp',15:'4.webp',16:'2.webp',23:'6.webp',28:'7.webp',29:'8.webp'};
+for(const [day,id,name,copy] of events){
+const b=document.createElement('button'),k=day-1+new Date(2028,0,1).getDay();b.style.left=(16.28+k%7*9.64)+'%';b.style.top=(45.64+Math.floor(k/7)*7.94)+'%';b.setAttribute('aria-label','1月'+day+'日 '+name);b.setAttribute('aria-haspopup','dialog');cal.append(b);
+b.onclick=()=>{last=b;const p=$('#poster'),shop=$('#shop');p.hidden=!posters[day];$('article').hidden=!!id;shop.hidden=day!==22;d.setAttribute('aria-label',name);
+if(day===22){if(!shop.shadowRoot)mountMarket(shop)}
+else if(posters[day]){p.alt=name;p.src=posters[day]}
+else{$('time').textContent='2028.01.'+day;$('h2').textContent=name;$('article p').innerHTML=copy}
+history.pushState({poster:day},'','#day-'+day);d.showModal();d.scrollTop=0;$('#back').focus({preventScroll:true})}}
+function closePoster(){if(d.open){d.close();$('#shop').shadowRoot?.querySelector('dialog[open]')?.close();last.focus({preventScroll:true})}}
+function leave(){if(history.state?.poster)history.back();else closePoster()}
+function mountMarket(host){const root=host.attachShadow({mode:'open'});root.append(document.querySelector('#goods').content.cloneNode(true));
+
+const items=[
+['新疆核桃',17,28,30,16,'硬壳里藏着弯弯曲曲的核桃仁，掰开就有一股油香。','含不饱和脂肪和植物蛋白。对核桃过敏的人要避开。','取几瓣核桃仁，掰碎撒在抹了干杏酱的热馕上。'],
+['新疆馕',49,15,46,24,'厚边酥香，中心压着花纹。桌上这摞圆馕，是一家人可以掰着分的主食。','面粉中的淀粉能为身体提供能量。小麦馕含麸质。','把馕烘热，沿着花纹掰开，薄薄抹一层桑葚酱。'],
+['石榴',82,27,31,21,'掰开果皮，一颗颗红宝石似的籽粒，酸甜多汁。','果肉能补充水分，吃整粒也能摄入膳食纤维。','把石榴籽撒在原味酸奶上，再配一小块脆馕。'],
+['新疆红枣',19,46,28,15,'红褐色的皱皮下，是绵软又有嚼劲的枣肉。','干制后水分减少，糖分相对集中，适合少量搭配。','切开去核，夹进半颗核桃仁，做一口枣夹核桃。'],
+['葡萄干',49,45,27,15,'葡萄晾干后缩成小小一粒，果香和甜味都更浓了。','含碳水化合物，便于随身携带，适合作为徒步时的小份补给。','抓一小撮拌入无糖酸奶，也可以配着原味坚果吃。'],
+['杏干',77,47,27,15,'金橙色的果肉晒成杏干，先尝到甜，嚼一嚼又有一点酸。','含膳食纤维和钾。挑选时可留意配料表里有没有额外加糖。','切成小丁，混进奶酪里，夹在两片烤热的馕之间。'],
+['干辣椒',36,58,48,9,'新疆人也叫它辣皮子。晒干后颜色红亮，香味浓郁。','辣椒素带来辣感，主要用来调味。对辛辣敏感时少放。','剪成小段和洋葱一起炒香，配烤肉和馕。'],
+['新疆茶饮',20,76,37,25,'铜壶盛着热茶，围桌时给每个人的小花碗续上一杯。','无糖茶能补充水分。茶叶泡的茶通常含咖啡因，敏感的人可以少喝。','配一小块切糕，喝一口清茶，让甜味慢慢散开。'],
+['新疆切糕',68,73,43,21,'也叫玛仁糖。坚果和糖浆压成块，切面上满是果仁。','坚果和糖浆让它能量密度较高，切小块分享就好。坚果过敏者请避开。','切成薄薄的小方片，搭配一杯不加糖的热茶。'],
+['巴旦木仁',55,92,25,11,'浅色的果仁细长，一头略尖，咬起来清脆。','含维生素E、不饱和脂肪和植物蛋白。坚果过敏者请避开。','轻轻烘香，切成薄片，撒在抹了玫瑰酱的馕上。']];
+const $=s=>root.querySelector(s), d=$('dialog'), seen=new Set(),pair=[];let idx=0;
+const no=n=>String(n).padStart(2,'0');
+function tally(){$('#count').textContent='已认识 '+seen.size+' / 10 样年货';$('progress').value=seen.size}
+items.forEach(([name,x,y,w,h],n)=>{
+let a=document.createElement('button'),b=document.createElement('button');pair.push([a,b]);a.innerHTML='<small>'+no(n+1)+'</small>'+name;b.innerHTML='<i></i>';b.setAttribute('aria-label',name);b.style.cssText='left:'+x+'%;top:'+y+'%;width:'+w+'%;height:'+h+'%';$('nav').append(a);$('figure').append(b);
+for(let el of [a,b]){el.onclick=()=>show(n);el.onmouseenter=()=>pair[n].forEach(t=>t.classList.add('active'));el.onmouseleave=()=>pair[n].forEach(t=>t.classList.remove('active'))}
+});tally();
+function show(n){idx=(n+10)%10;let [name,x,y,w,h,intro,note,eat]=items[idx];seen.add(idx);tally();pair[idx].forEach(el=>el.classList.add('seen'));for(let k of ['name','intro','note','eat'])$('#'+k).textContent=({name,intro,note,eat})[k];$('#num').textContent=no(idx+1)+' / 10';if(!d.open)d.showModal();d.scrollTop=0;crop()}
+function crop(){let [,x,y,w]=items[idx],p=$('#photo'),W=p.clientWidth,H=p.clientHeight,s=Math.max(W*100/(w+9),H);p.style.backgroundSize=s+'px auto';p.style.backgroundPosition=Math.min(0,Math.max(W-s,W/2-s*x/100))+'px '+Math.min(0,Math.max(H-s*1.2496,H/2-s*1.2496*y/100))+'px'}
+window.onresize=()=>{if(d.open)crop()};$('#close').onclick=()=>d.close();$('#prev').onclick=()=>show(idx-1);$('#next').onclick=()=>show(idx+1);d.onclick=e=>{if(e.target===d)d.close()};d.onkeydown=e=>{if(e.key==='ArrowRight')show(idx+1);if(e.key==='ArrowLeft')show(idx-1)}
+
+}
+onpopstate=closePoster;d.oncancel=e=>{e.preventDefault();leave()};$('#back').onclick=leave;d.onclick=e=>{if(e.target===d)leave()};
+</script></body></html>
